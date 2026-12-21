@@ -5,7 +5,7 @@ import settings from "../../../data/settings/moreira.json";
 
 export async function getStaticPaths() {
   const properties = await getCollection("properties");
-  return properties.map((property) => ({
+  return properties.filter((property) => property.data.slug === "refugio-del-mar").map((property) => ({
     params: { slug: property.data.slug },
     props: { property: property.data }
   }));
