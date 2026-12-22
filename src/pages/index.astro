@@ -1,4 +1,5 @@
 ---
+import {colleague} from "../lib/presentation-variant";
 import { getCollection } from "astro:content";
 
 const properties = await getCollection("properties");
@@ -6,7 +7,7 @@ const properties = await getCollection("properties");
 
 <!doctype html>
 <html lang="es">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Moreira Inmobiliaria</title></head>
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>{colleague?"Presentaciones de propiedades":"Moreira Inmobiliaria"}</title></head>
   <body>
     <main>
       <h1>Presentaciones de propiedades</h1>
@@ -14,3 +15,4 @@ const properties = await getCollection("properties");
     </main>
   </body>
 </html>
+

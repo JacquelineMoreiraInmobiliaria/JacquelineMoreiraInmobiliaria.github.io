@@ -1,4 +1,5 @@
 ---
+import {colleague, renderMedia} from "../lib/presentation-variant";
 import type { CollectionEntry } from "astro:content";
 import "../styles/master.css";
 import { sectionImagesFor } from "../lib/section-images";
@@ -14,7 +15,8 @@ type SiteSettings = {
 type Props = { property: PropertyData; settings: SiteSettings };
 type SummaryItem = PropertyData["summary"][number];
 
-const { property, settings } = Astro.props as Props;
+const { settings } = Astro.props as Props;
+const property=renderMedia((Astro.props as Props).property);
 const features = property.features;
 const shownStats = property.summary.filter((item) => item.show);
 const legacyStatIcons = ["⌂", "⌂", "▣", "◌", "≈", "♨"];
@@ -46,20 +48,20 @@ const mapBounds = locationCoordinates
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={property.property.headline || property.name} />
-    <title>{property.name} | Moreira Inmobiliaria</title>
+    <title>{colleague ? property.name : `${property.name} | Moreira Inmobiliaria`}</title>
   </head>
   <body>
     <nav class="nav">
-      <a href={settings.website} target="_blank" rel="noopener" aria-label="Moreira Inmobiliaria">
+      {!colleague && <a href={settings.website} target="_blank" rel="noopener" aria-label="Moreira Inmobiliaria">
         <img class="brand-logo" src={settings.logo} alt="Moreira Inmobiliaria" />
-      </a>
+      </a>}
       <div class="navlinks">
         <a href="#propiedad">LA PROPIEDAD</a>
         {showGallery && <a href="#galeria">GALERÍA</a>}
         {features.length > 0 && <a href="#caracteristicas">CARACTERÍSTICAS</a>}
         {showLocation && <a href="#ubicacion">UBICACIÓN</a>}
-        <a href="#contacto">CONTACTO</a>
-        {whatsapp && <a class="wa" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">WHATSAPP</a>}
+        {!colleague && <a href="#contacto">CONTACTO</a>}
+        {!colleague && whatsapp && <a class="wa" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">WHATSAPP</a>}
       </div>
     </nav>
 
@@ -128,8 +130,10 @@ const mapBounds = locationCoordinates
 
     {showDistances && <section class:list={["distances", "distances-editorial", { "has-presentation-media": Boolean(distanceImage) }]}>{distanceImage && <div class="distances-media"><img src={distanceImage} alt="" loading="lazy" /></div>}<div class="distances-copy"><div class="kicker">Distancias</div><h2>Todo cerca.</h2><div class="distance-list">{property.distances.items.map((item) => <div><strong>{item.distance}</strong><span>{item.destination}</span></div>)}</div></div></section>}
 
-    <section id="contacto" class:list={["contact", { "has-presentation-media": Boolean(sectionImages?.final) }]}>{sectionImages?.final && <img class="contact-media" src={sectionImages.final} alt="" loading="lazy" />}<div class="kicker">Una propiedad excepcional</div><h2>¿Te interesa<br />{property.name}?</h2>{property.price && <div class="price">{property.price}</div>}<div class="contact-buttons">{whatsapp && <a class="button" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>}{email && <a class="button outline" href={`mailto:${email}?subject=${encodeURIComponent(property.name)}`}>ENVIAR EMAIL</a>}</div></section>
-    <footer><div><strong>{settings.company}</strong></div><div>Presentación digital de la propiedad</div></footer>
+    {property.price && <section id="precio" class="contact"><div class="kicker">Precio</div><div class="price">{property.price}</div></section>}
+    {!colleague && <section id="contacto" class:list={["contact", { "has-presentation-media": Boolean(sectionImages?.final) }]}>{sectionImages?.final && <img class="contact-media" src={sectionImages.final} alt="" loading="lazy" />}<div class="kicker">Una propiedad excepcional</div><h2>¿Te interesa<br />{property.name}?</h2><div class="contact-buttons">{whatsapp && <a class="button" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>}{email && <a class="button outline" href={`mailto:${email}?subject=${encodeURIComponent(property.name)}`}>ENVIAR EMAIL</a>}</div></section>}
+    {colleague && sectionImages?.final && <section class="split-media"><img src={sectionImages.final} alt={property.name} loading="lazy" /></section>}
+    <footer>{!colleague && <div><strong>{settings.company}</strong></div>}<div>Presentación digital de la propiedad</div></footer>
     {showGallery && <script define:vars={{ galleryImages, propertyName: property.name }}>
       const dialog = document.querySelector(".lightbox");
       const image = dialog?.querySelector(".lightbox-image");
@@ -176,4 +180,5 @@ const mapBounds = locationCoordinates
     </script>}
   </body>
 </html>
+
 
