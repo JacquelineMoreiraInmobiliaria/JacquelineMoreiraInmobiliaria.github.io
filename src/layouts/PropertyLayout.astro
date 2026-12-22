@@ -130,9 +130,9 @@ const mapBounds = locationCoordinates
 
     {showDistances && <section class:list={["distances", "distances-editorial", { "has-presentation-media": Boolean(distanceImage) }]}>{distanceImage && <div class="distances-media"><img src={distanceImage} alt="" loading="lazy" /></div>}<div class="distances-copy"><div class="kicker">Distancias</div><h2>Todo cerca.</h2><div class="distance-list">{property.distances.items.map((item) => <div><strong>{item.distance}</strong><span>{item.destination}</span></div>)}</div></div></section>}
 
-    {property.price && <section id="precio" class="contact"><div class="kicker">Precio</div><div class="price">{property.price}</div></section>}
+    {!colleague && property.price && <section id="precio" class="contact"><div class="kicker">Precio</div><div class="price">{property.price}</div></section>}
     {!colleague && <section id="contacto" class:list={["contact", { "has-presentation-media": Boolean(sectionImages?.final) }]}>{sectionImages?.final && <img class="contact-media" src={sectionImages.final} alt="" loading="lazy" />}<div class="kicker">Una propiedad excepcional</div><h2>¿Te interesa<br />{property.name}?</h2><div class="contact-buttons">{whatsapp && <a class="button" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>}{email && <a class="button outline" href={`mailto:${email}?subject=${encodeURIComponent(property.name)}`}>ENVIAR EMAIL</a>}</div></section>}
-    {colleague && sectionImages?.final && <section class="split-media"><img src={sectionImages.final} alt={property.name} loading="lazy" /></section>}
+    {colleague && property.price && <section id="precio" class="contact has-presentation-media"><img class="contact-media" src={sectionImages.final || coverImage} alt="" loading="lazy" /><div class="kicker">Precio</div><div class="price">{property.price}</div></section>}
     <footer>{!colleague && <div><strong>{settings.company}</strong></div>}<div>Presentación digital de la propiedad</div></footer>
     {showGallery && <script define:vars={{ galleryImages, propertyName: property.name }}>
       const dialog = document.querySelector(".lightbox");
