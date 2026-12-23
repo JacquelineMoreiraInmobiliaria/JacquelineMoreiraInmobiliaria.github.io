@@ -94,7 +94,7 @@ h2 { font-size: clamp(2.8rem, 4vw, 3.6rem); line-height: 1; margin: 20px 0 28px;
 
 .features {
   position: relative; min-height: 620px; display: flex; align-items: center;
-  background: url("https://raw.githubusercontent.com/JacquelineMoreiraInmobiliaria/atardecer-y-vides/main/fotos/hero.jpg") center/cover no-repeat;
+  background: var(--green);
 }
 .features::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.76) 0%, rgba(0,0,0,.42) 52%, rgba(0,0,0,.12) 100%); }
 .features-copy { position: relative; z-index: 1; padding: 90px 8vw; max-width: 920px; }
@@ -115,8 +115,7 @@ h2 { font-size: clamp(2.8rem, 4vw, 3.6rem); line-height: 1; margin: 20px 0 28px;
 @media (max-width: 800px) { .distances { grid-template-columns: 1fr; min-height: 0; } .distances-media img { min-height: min(54vw, 360px); } .distances-copy { padding: 70px 8vw; } }
 .contact {
   color: #fff; text-align: center; padding: 110px 6vw;
-  background: linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.42)),
-    url("https://raw.githubusercontent.com/JacquelineMoreiraInmobiliaria/atardecer-y-vides/main/fotos/atardecer.jpg") center/cover no-repeat;
+  background: var(--green);
 }
 .contact h2 { font-size: clamp(3rem, 5vw, 4.2rem); }
 .price { font-family: "Cormorant Garamond", serif; font-size: 3rem; margin-top: 24px; }

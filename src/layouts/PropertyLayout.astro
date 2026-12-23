@@ -2,6 +2,7 @@
 import {colleague, renderMedia} from "../lib/presentation-variant";
 import type { CollectionEntry } from "astro:content";
 import "../styles/master.css";
+import "../styles/property-price.css";
 import { sectionImagesFor } from "../lib/section-images";
 
 type PropertyData = CollectionEntry<"properties">["data"];
@@ -71,7 +72,7 @@ const mapBounds = locationCoordinates
           <source src={property.hero.video.source} type="video/mp4" />
         </video>
       ) : (
-        <img class="hero-image" src={coverImage} alt={property.name} />
+        coverImage && <img class="hero-image" src={coverImage} alt={property.name} />
       )}
       <div class="hero-content">
         {property.hero.subtitle && <div class="eyebrow">{property.hero.subtitle}</div>}
@@ -88,7 +89,7 @@ const mapBounds = locationCoordinates
         {property.property.paragraphs.map((paragraph) => <p class="copy property-description">{paragraph}</p>)}
         {showGallery && <a class="button" href="#galeria">VER GALERÍA ↗</a>}
       </div>
-      <div class="split-media"><img src={sectionImages?.property || coverImage} alt={property.name} /></div>
+      <div class="split-media">{(sectionImages?.property || coverImage) && <img src={sectionImages.property || coverImage} alt={property.name} />}</div>
     </section>}
 
     {shownStats.length > 0 && <section class="stats">{shownStats.map((item, index) => <div class="statbox"><div class="stat-icon" aria-hidden="true">{property.slug === "atardecer-y-vides" && !item.icon?.startsWith("stat-") ? legacyStatIconFor(index) : <svg viewBox="0 0 24 24" focusable="false"><use href={`/icons/summary-icons.svg#${statIconFor(item)}`}></use></svg>}</div><span>{item.label}</span><strong>{item.value}</strong></div>)}</section>}
@@ -130,9 +131,16 @@ const mapBounds = locationCoordinates
 
     {showDistances && <section class:list={["distances", "distances-editorial", { "has-presentation-media": Boolean(distanceImage) }]}>{distanceImage && <div class="distances-media"><img src={distanceImage} alt="" loading="lazy" /></div>}<div class="distances-copy"><div class="kicker">Distancias</div><h2>Todo cerca.</h2><div class="distance-list">{property.distances.items.map((item) => <div><strong>{item.distance}</strong><span>{item.destination}</span></div>)}</div></div></section>}
 
-    {!colleague && property.price && <section id="precio" class="contact"><div class="kicker">Precio</div><div class="price">{property.price}</div></section>}
+    {property.price?.trim() && <section id="precio" class="property-price" aria-labelledby="price-label">
+      {sectionImages.price && <img class="price-media" src={sectionImages.price} alt="" loading="lazy" />}
+      <div class="price-copy">
+        <p id="price-label" class="price-label">VALOR DE LA PROPIEDAD</p>
+        <span class="price-divider" aria-hidden="true"></span>
+        <h2 class="price-amount">{property.price}</h2>
+        <p class="price-caption">Precio de publicación</p>
+      </div>
+    </section>}
     {!colleague && <section id="contacto" class:list={["contact", { "has-presentation-media": Boolean(sectionImages?.final) }]}>{sectionImages?.final && <img class="contact-media" src={sectionImages.final} alt="" loading="lazy" />}<div class="kicker">Una propiedad excepcional</div><h2>¿Te interesa<br />{property.name}?</h2><div class="contact-buttons">{whatsapp && <a class="button" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>}{email && <a class="button outline" href={`mailto:${email}?subject=${encodeURIComponent(property.name)}`}>ENVIAR EMAIL</a>}</div></section>}
-    {colleague && property.price && <section id="precio" class="contact has-presentation-media"><img class="contact-media" src={sectionImages.final || coverImage} alt="" loading="lazy" /><div class="kicker">Precio</div><div class="price">{property.price}</div></section>}
     <footer>{!colleague && <div><strong>{settings.company}</strong></div>}<div>Presentación digital de la propiedad</div></footer>
     {showGallery && <script define:vars={{ galleryImages, propertyName: property.name }}>
       const dialog = document.querySelector(".lightbox");

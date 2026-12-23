@@ -47,6 +47,7 @@ const properties = defineCollection({
         features: z.string().min(1).optional(),
         location: z.string().min(1).optional(),
         distances: z.string().min(1).optional(),
+        price: z.string().min(1).optional(),
         final: z.string().min(1).optional()
       }).default({})
     }).optional(),
