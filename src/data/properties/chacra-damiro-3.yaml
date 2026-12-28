@@ -1,0 +1,93 @@
+slug: "chacra-damiro-3"
+name: "La Barbacoa"
+price: "USD 290.000"
+presentation:
+  format: "compact"
+hero:
+  eyebrow: "CHACRAS DE DAMIRO · CHACRA 3"
+  subtitle: "Piriápolis · Ruta 37 · Uruguay"
+  description: "Una cabaña abierta al paisaje"
+  coverImage: "/media/chacra-damiro-3/damiro-3-cabin.jpg"
+property:
+  sectionTitle: "LA BARBACOA"
+  headline: "Una cabaña amplia\npara vivir el paisaje."
+  paragraphs:
+    - "Dentro de Chacras de Damiro, esta fracción se distingue por albergar La Barbacoa, la cabaña de mayor escala del conjunto."
+    - "Sus 3.047 m² reúnen caminería, monte nativo y panorámicas hacia el Cerro Pan de Azúcar, a cinco minutos del centro de Piriápolis."
+summary:
+  -
+    label: "Cabaña"
+    value: "Barbacoa"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "60 m²"
+    value: "construidos"
+    symbol: "□"
+    icon: "surface"
+  -
+    label: "2"
+    value: "dormitorios"
+    symbol: "▰"
+    icon: "bed"
+  -
+    label: "2"
+    value: "plantas"
+    symbol: "↗"
+    icon: "view"
+features:
+  -
+    label: "Cabaña “Barbacoa” de 60 m²"
+  -
+    label: "Dos plantas y dos dormitorios"
+  -
+    label: "Cocina semi integrada"
+  -
+    label: "Living con estufa a leña"
+  -
+    label: "Baño completo y aire acondicionado"
+  -
+    label: "Pozo de agua de 64 m"
+gallery:
+  enabled: true
+  images:
+    -
+      source: "/media/chacra-damiro-3/damiro-3-cabin.jpg"
+      alt: "Fachada de La Barbacoa"
+    -
+      source: "/media/chacra-damiro-3/damiro-3-living.jpg"
+      alt: "Living de la cabaña"
+    -
+      source: "/media/chacra-damiro-3/damiro-3-dining.jpg"
+      alt: "Comedor y estufa a leña de la cabaña"
+media:
+  sections:
+    property: "/media/chacra-damiro-3/damiro-3-living.jpg"
+    location: "/media/chacra-damiro-3/damiro-3-croquis.jpg"
+    final: "/media/chacra-damiro-3/damiro-3-cabin.jpg"
+  alt:
+    cover: "Exterior de La Barbacoa"
+    property: "Interior de La Barbacoa"
+    location: "Croquis aéreo de Chacra 3 dentro de Chacras de Damiro"
+    final: ""
+location:
+  context:
+    sectionTitle: "CONEXIÓN Y ENTORNO"
+    headline: "Todo lo esencial,\njunto a las sierras."
+    items:
+      -
+        label: "Ruta 37"
+        text: "Sobre el acceso"
+      -
+        label: "Piriápolis"
+        text: "A cinco minutos del centro"
+      -
+        label: "Cerro Pan de Azúcar"
+        text: "Vistas panorámicas"
+      -
+        label: "Monte nativo"
+        text: "Caminería y entorno natural"
+contact:
+  useDefault: true
+  title: "¿Te interesa La Barbacoa?"
+  description: "Coordiná una visita y conocé el entorno de primera mano."

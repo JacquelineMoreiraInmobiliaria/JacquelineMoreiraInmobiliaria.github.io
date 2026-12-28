@@ -1,0 +1,88 @@
+slug: "chacra-damiro-5"
+name: "Monte Nativo"
+price: "USD 138.000"
+presentation:
+  format: "compact"
+hero:
+  eyebrow: "CHACRAS DE DAMIRO · CHACRA 5"
+  subtitle: "Piriápolis · Ruta 37 · Uruguay"
+  description: "Un lugar para empezar."
+  coverImage: "/media/chacra-damiro-5/damiro-5-mirador-deck.jpg"
+property:
+  sectionTitle: "MONTE NATIVO"
+  headline: "Una fracción para\nimaginar lo propio."
+  paragraphs:
+    - "La única fracción de Chacras de Damiro sin construcciones: una oportunidad para proyectar desde cero en un lugar privilegiado."
+    - "Al pie del Cerro Pan de Azúcar, combina monte nativo, caminería interna y agua dentro del conjunto."
+summary:
+  -
+    label: "3.003,1"
+    value: "m²"
+    symbol: "□"
+    icon: "surface"
+  -
+    label: "Caminería"
+    value: "interna"
+    symbol: "↗"
+    icon: "view"
+  -
+    label: "Sin"
+    value: "construcciones"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "Monte"
+    value: "nativo"
+    symbol: "○"
+    icon: "land"
+features:
+  -
+    label: "Chacra de 3.003,1 m²"
+  -
+    label: "Sin construcciones existentes"
+  -
+    label: "Monte nativo y paisaje serrano"
+  -
+    label: "Caminería interna hasta la mitad del cerro"
+  -
+    label: "Agua suministrada por Chacras de La Bodega"
+gallery:
+  enabled: true
+  images:
+    -
+      source: "/media/chacra-damiro-5/damiro-5-mirador-rocas.jpg"
+      alt: "Vista del paisaje serrano entre las formaciones de roca"
+    -
+      source: "/media/chacra-damiro-5/damiro-5-hero.jpg"
+      alt: "Vista aérea del conjunto con Chacra 5 destacada"
+media:
+  sections:
+    property: "/media/chacra-damiro-5/damiro-5-vista-mar.jpg"
+    location: "/media/chacra-damiro-5/damiro-5-croquis.jpg"
+    final: "/media/chacra-damiro-5/damiro-5-mirador-deck-burro.jpg"
+  alt:
+    cover: "Deck de madera y paisaje natural de Monte Nativo"
+    property: "Vista panorámica del entorno de Monte Nativo hacia el mar"
+    location: "Croquis de ubicación de Chacra 5 dentro de Chacras de Damiro"
+    final: ""
+location:
+  context:
+    sectionTitle: "CONEXIÓN Y ENTORNO"
+    headline: "El paisaje como\npunto de partida."
+    items:
+      -
+        label: "Cerro Pan de Azúcar"
+        text: "Al pie del entorno serrano"
+      -
+        label: "Monte nativo"
+        text: "Un marco natural propio"
+      -
+        label: "Caminería"
+        text: "Hasta la mitad del cerro"
+      -
+        label: "Ruta 37"
+        text: "Acceso al conjunto"
+contact:
+  useDefault: true
+  title: "¿Te interesa Monte Nativo?"
+  description: "Coordiná una visita y recorré el entorno de primera mano."

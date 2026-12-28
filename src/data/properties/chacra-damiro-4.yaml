@@ -1,0 +1,93 @@
+slug: "chacra-damiro-4"
+name: "Rústica &\nLa Oficina"
+price: "USD 480.000"
+presentation:
+  format: "compact"
+hero:
+  eyebrow: "CHACRAS DE DAMIRO · CHACRA 4"
+  subtitle: "Piriápolis · Ruta 37 · Uruguay"
+  description: "Más espacio para vivir el entorno."
+  coverImage: "/media/chacra-damiro-4/damiro-4-rustica.jpg"
+property:
+  sectionTitle: "RÚSTICA & LA OFICINA"
+  headline: "Una chacra con\nmás posibilidades."
+  paragraphs:
+    - "Dentro de Chacras de Damiro, esta fracción se distingue por reunir la mayor infraestructura del conjunto, con dos cabañas y dos piscinas."
+    - "Al pie del Cerro Pan de Azúcar, combina espacios para habitar, disfrutar y mirar el paisaje."
+summary:
+  -
+    label: "Rústica"
+    value: "56 m²"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "La Oficina"
+    value: "30 m²"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "3.025"
+    value: "m²"
+    symbol: "□"
+    icon: "surface"
+  -
+    label: "2"
+    value: "piscinas"
+    symbol: "○"
+    icon: "pool"
+features:
+  -
+    label: "Cabaña Rústica de 56 m²"
+  -
+    label: "La Oficina de 30 m²"
+  -
+    label: "Piscina exterior y piscina techada con jacuzzi"
+  -
+    label: "Climatización con paneles solares y caldera a leña"
+  -
+    label: "Acceso al cerro y mirador de madera"
+  -
+    label: "Agua suministrada por Chacra La Bodega"
+gallery:
+  enabled: true
+  images:
+    -
+      source: "/media/chacra-damiro-4/damiro-4-rustica.jpg"
+      alt: "Fachada de Rústica"
+    -
+      source: "/media/chacra-damiro-4/damiro-4-oficina.jpg"
+      alt: "Fachada de La Oficina"
+    -
+      source: "/media/chacra-damiro-4/damiro-4-piscina.jpg"
+      alt: "Piscina exterior de Chacra 4"
+media:
+  sections:
+    property: "/media/chacra-damiro-4/damiro-4-oficina.jpg"
+    location: "/media/chacra-damiro-4/damiro-4-croquis.jpg"
+    final: "/media/chacra-damiro-4/damiro-4-piscina.jpg"
+  alt:
+    cover: "Exterior de la cabaña Rústica"
+    property: "Exterior de La Oficina"
+    location: "Croquis aéreo de Chacra 4 dentro de Chacras de Damiro"
+    final: ""
+location:
+  context:
+    sectionTitle: "CONEXIÓN Y ENTORNO"
+    headline: "El cerro como\nparte de la experiencia."
+    items:
+      -
+        label: "Cerro Pan de Azúcar"
+        text: "Al pie del paisaje serrano"
+      -
+        label: "Mirador"
+        text: "Acceso desde la chacra"
+      -
+        label: "Ruta 37"
+        text: "Acceso al conjunto"
+      -
+        label: "Piriápolis"
+        text: "A cinco minutos del centro"
+contact:
+  useDefault: true
+  title: "¿Te interesan Rústica y La Oficina?"
+  description: "Coordiná una visita y conocé una chacra para vivir el entorno."

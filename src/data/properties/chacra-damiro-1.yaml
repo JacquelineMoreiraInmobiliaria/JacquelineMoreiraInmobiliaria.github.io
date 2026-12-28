@@ -1,0 +1,93 @@
+slug: "chacra-damiro-1"
+name: "Ágape"
+price: "USD 380.000"
+presentation:
+  format: "compact"
+hero:
+  eyebrow: "CHACRAS DE DAMIRO · CHACRA 1"
+  subtitle: "Piriápolis · Ruta 37 · Uruguay"
+  description: "Una propiedad versátil dentro del conjunto."
+  coverImage: "/media/chacra-damiro-1/damiro-1-agape.jpg"
+property:
+  sectionTitle: "ÁGAPE"
+  headline: "Una chacra pensada\npara habitar y compartir."
+  paragraphs:
+    - "Dentro de Chacras de Damiro, esta fracción reúne Ágape y una casa de casero, dos construcciones listas para habitar."
+    - "Su cercanía al acceso por Ruta 37 propone una combinación flexible para uso propio y renta."
+summary:
+  -
+    label: "Ágape"
+    value: "38 m²"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "Casa de casero"
+    value: "65 m²"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "3.003"
+    value: "m²"
+    symbol: "□"
+    icon: "surface"
+  -
+    label: "2"
+    value: "construcciones"
+    symbol: "↗"
+    icon: "view"
+features:
+  -
+    label: "Cabaña Ágape de 38 m²"
+  -
+    label: "Un dormitorio y baño"
+  -
+    label: "Comedor y cocina integrados"
+  -
+    label: "Casa de casero de 65 m²"
+  -
+    label: "Dos dormitorios, baño y lavadero"
+  -
+    label: "Pozo de 47 m y depósito contenedor"
+gallery:
+  enabled: true
+  images:
+    -
+      source: "/media/chacra-damiro-1/damiro-1-agape.jpg"
+      alt: "Fachada de Ágape"
+    -
+      source: "/media/chacra-damiro-1/damiro-1-agape-interior.jpg"
+      alt: "Interior de Ágape"
+    -
+      source: "/media/chacra-damiro-1/damiro-1-casero.jpg"
+      alt: "Segunda construcción de Chacra 1"
+media:
+  sections:
+    property: "/media/chacra-damiro-1/damiro-1-casero.jpg"
+    location: "/media/chacra-damiro-1/damiro-1-croquis.jpg"
+    final: "/media/chacra-damiro-1/damiro-1-agape.jpg"
+  alt:
+    cover: "Exterior de la cabaña Ágape"
+    property: "Casa de casero de Chacra 1"
+    location: "Croquis aéreo de Chacra 1 dentro de Chacras de Damiro"
+    final: ""
+location:
+  context:
+    sectionTitle: "CONEXIÓN Y ENTORNO"
+    headline: "El acceso más próximo,\ndentro del conjunto."
+    items:
+      -
+        label: "Ruta 37"
+        text: "Salida más cercana"
+      -
+        label: "Acceso principal"
+        text: "Entrada con portero eléctrico"
+      -
+        label: "Piriápolis"
+        text: "A cinco minutos del centro"
+      -
+        label: "Servicios"
+        text: "Agua y luz subterráneos"
+contact:
+  useDefault: true
+  title: "¿Te interesa Ágape?"
+  description: "Coordiná una visita y conocé sus dos espacios."
