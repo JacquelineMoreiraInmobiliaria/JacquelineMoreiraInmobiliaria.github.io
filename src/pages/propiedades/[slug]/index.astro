@@ -1,10 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 import PropertyLayout from "../../../layouts/PropertyLayout.astro";
+import CompactPropertyLayout from '../../../layouts/CompactPropertyLayout.astro';
+import {assertNoStaticPropertyRoute} from '../../../../scripts/property-route-collisions.mjs';
 import settings from "../../../data/settings/moreira.json";
 
 export async function getStaticPaths() {
   const properties = await getCollection("properties");
+  for(const property of properties)assertNoStaticPropertyRoute(property.data.slug);
   return properties.map((property) => ({
     params: { slug: property.data.slug },
     props: { property: property.data }
@@ -14,4 +17,4 @@ export async function getStaticPaths() {
 const { property } = Astro.props;
 ---
 
-<PropertyLayout property={property} settings={settings} />
+{property.presentation?.format==='compact'?<CompactPropertyLayout property={property} settings={settings}/>:<PropertyLayout property={property} settings={settings}/>}
