@@ -1,0 +1,9 @@
+---
+import {colleague,renderMedia} from '../lib/presentation-variant';
+import {renderCompactProperty} from '../lib/compact-render.js';
+import {viewerStyles} from '../lib/gallery-viewer.js';
+import {compactStyles,unifiedCompactStyles} from '../lib/compact-styles.js';
+const {settings}=Astro.props;
+const property=renderMedia(Astro.props.property);
+---
+<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={property.hero.description||property.property.headline||property.name}/><title>{colleague?property.name:`${property.name} | ${settings.company}`}</title><style is:inline set:html={compactStyles+unifiedCompactStyles+viewerStyles+'body{margin:0}'}></style></head><body><Fragment set:html={renderCompactProperty(property,settings,{colleague})}/><script>import {mountGalleries} from '../lib/gallery-viewer.js';mountGalleries(document);</script></body></html>

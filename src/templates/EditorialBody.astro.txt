@@ -1,0 +1,159 @@
+---
+import {featureBlocks} from '../lib/features.js';
+import {galleryDataMarkup,viewerStyles} from '../lib/gallery-viewer.js';
+import {colleague, renderMedia} from "../lib/presentation-variant";
+import type { CollectionEntry } from "astro:content";
+import "../styles/master.css";
+import "../styles/property-price.css";
+import { sectionImagesFor } from "../lib/section-images";
+
+type PropertyData = CollectionEntry<"properties">["data"];
+type SiteSettings = {
+  company: string;
+  website: string;
+  whatsapp: string;
+  email: string;
+  logo: string;
+};
+type Props = { property: PropertyData; settings: SiteSettings };
+type SummaryItem = PropertyData["summary"][number];
+
+const { settings } = Astro.props as Props;
+const property=renderMedia((Astro.props as Props).property);
+const features = property.features;
+const shownStats = property.summary.filter((item) => item.show);
+const legacyStatIcons = ["⌂", "⌂", "▣", "◌", "≈", "♨"];
+const statIconFor = (item: SummaryItem) => item.icon || "home";
+const legacyStatIconFor = (index: number) => legacyStatIcons[index] || "•";
+const coverImage = property.media?.cover || property.hero.coverImage;
+const galleryImages = property.gallery.images.filter((image) => image.visible !== false);
+const showGallery = property.gallery.enabled && galleryImages.length > 0;
+const sectionImages = sectionImagesFor(property);
+const locationCoordinates = property.location.enabled === true &&
+  typeof property.location.latitude === "number" &&
+  typeof property.location.longitude === "number"
+  ? { latitude: property.location.latitude, longitude: property.location.longitude }
+  : null;
+const showLocation = locationCoordinates !== null;
+const distanceImage = sectionImages.distances;
+const showDistances = property.distances.enabled && property.distances.items.length > 0;
+const whatsapp = property.contact.useDefault ? settings.whatsapp : property.contact.whatsapp;
+const email = property.contact.useDefault ? settings.email : property.contact.email;
+const inquiry = encodeURIComponent(`Hola, estoy interesado en la propiedad ${property.name}.`);
+const mapBounds = locationCoordinates
+  ? `${locationCoordinates.longitude - 0.04}%2C${locationCoordinates.latitude - 0.03}%2C${locationCoordinates.longitude + 0.04}%2C${locationCoordinates.latitude + 0.03}`
+  : "";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={property.property.headline || property.name} />
+    <title>{colleague ? property.name : `${property.name} | Moreira Inmobiliaria`}</title>
+  </head>
+  <body data-gallery-root>
+    <nav class="nav">
+      {!colleague && <a href={settings.website} target="_blank" rel="noopener" aria-label="Moreira Inmobiliaria">
+        <img class="brand-logo" src={settings.logo} alt="Moreira Inmobiliaria" />
+      </a>}
+      <div class="navlinks">
+        {(property.property.sectionTitle || property.property.headline || property.property.paragraphs.length > 0) && <a href="#propiedad">LA PROPIEDAD</a>}
+        {showGallery && <a href="#galeria">GALERÍA</a>}
+        {features.length > 0 && <a href="#caracteristicas">CARACTERÍSTICAS</a>}
+        {showLocation && <a href="#ubicacion">UBICACIÓN</a>}
+        {!colleague && <a href="#contacto">CONTACTO</a>}
+        {!colleague && whatsapp && <a class="wa" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">WHATSAPP</a>}
+      </div>
+    </nav>
+
+    <header class="hero">
+      {property.hero.video.enabled && property.hero.video.source ? (
+        <video autoplay muted loop playsinline>
+          <source src={property.hero.video.source} type="video/mp4" />
+        </video>
+      ) : (
+        coverImage && <img class="hero-image" src={coverImage} alt={property.media?.alt?.cover ?? property.name} />
+      )}
+      <div class="hero-content">
+        {property.hero.subtitle && <div class="eyebrow">{property.hero.subtitle}</div>}
+        {property.hero.eyebrow !== undefined && <div class="kicker">{property.hero.eyebrow}</div>}
+        <h1 class={property.name.includes("\n")?"preserve-title-breaks":undefined}>{property.name}</h1>
+        {property.hero.description && <div class="hero-sub">{property.hero.description}</div>}
+        {(property.property.sectionTitle || property.property.headline || property.property.paragraphs.length > 0) && <a class="button" href="#propiedad">CONOCER LA PROPIEDAD ↓</a>}
+      </div>
+    </header>
+
+    {(property.property.sectionTitle || property.property.headline || property.property.paragraphs.length > 0) && <section id="propiedad" class="split">
+      <div class="split-copy">
+        {property.property.sectionTitle && <div class="kicker">{property.property.sectionTitle}</div>}
+        {property.property.headline && <h2>{property.property.headline}</h2>}
+        {property.property.paragraphs.map((paragraph) => <p class="copy property-description">{paragraph}</p>)}
+        {showGallery && <a class="button" href="#galeria">VER GALERÍA ↗</a>}
+      </div>
+      <div class="split-media">{(sectionImages?.property || coverImage) && <img src={sectionImages.property || coverImage} alt={property.media?.alt?.property ?? property.name} />}</div>
+    </section>}
+
+    {shownStats.length > 0 && <section class="stats">{shownStats.map((item, index) => <div class="statbox"><div class="stat-icon" aria-hidden="true">{item.symbol ? item.symbol : property.slug === "atardecer-y-vides" && !item.icon?.startsWith("stat-") ? legacyStatIconFor(index) : <svg viewBox="0 0 24 24" focusable="false"><use href={`/icons/summary-icons.svg#${statIconFor(item)}`}></use></svg>}</div><span>{item.label}</span><strong>{item.value}</strong></div>)}</section>}
+
+    {showGallery && <section id="galeria" class="section gallery">
+      <div class="gallery-head"><div class="kicker">Galería</div>{property.presentation?.titles?.gallery !== '' && <h2>{property.presentation?.titles?.gallery ?? 'Una propiedad para descubrir.'}</h2>}</div>
+      <div class="grid">{galleryImages.map((image, index) => (
+        <button class="tile" type="button" data-gallery-index={index} aria-label={`Ampliar imagen ${index + 1} de ${galleryImages.length}: ${image.alt || property.name}`}>
+          <img src={image.source} alt={image.alt || property.name} loading="lazy" />
+        </button>
+      ))}</div>
+    </section>}
+
+    {showGallery && <dialog class="lightbox" aria-label={`Galería ampliada de ${property.name}`}>
+      <div class="lightbox-frame">
+        <button class="lightbox-control lightbox-close" type="button" aria-label="Cerrar imagen ampliada">×</button>
+        <button class="lightbox-control lightbox-previous" type="button" aria-label="Ver imagen anterior">‹</button>
+        <figure>
+          <img class="lightbox-image" src="" alt="" />
+          <figcaption class="lightbox-caption" aria-live="polite"></figcaption>
+        </figure>
+        <button class="lightbox-control lightbox-next" type="button" aria-label="Ver imagen siguiente">›</button>
+      </div>
+    </dialog>}
+
+    {features.length > 0 && <section id="caracteristicas" class:list={["features", { "has-presentation-media": Boolean(sectionImages?.features) }]}>
+      <div class="features-copy"><div class="kicker">Características</div>{property.presentation?.titles?.features !== "" && <h2>{property.presentation?.titles?.features ?? "Confort, diseño y naturaleza."}</h2>}{featureBlocks(property).map(block => <Fragment>{block.title && <h3 class="feature-category-title">{block.title}</h3>}<div class="checks">{block.items.map((feature) => <div class="check">{feature.label}</div>)}</div></Fragment>)}</div>
+      {sectionImages?.features && <div class="features-media"><img src={sectionImages.features} alt={property.media?.alt?.features ?? property.name} loading="lazy" /></div>}
+    </section>}
+
+    {locationCoordinates && <section id="ubicacion" class="location location-editorial">
+      <div class="location-photo-panel">
+        {sectionImages.location && <img class="location-photo" src={sectionImages.location} alt={property.media?.alt?.location ?? ""} loading="lazy" />}
+        <div class="location-copy"><div class="kicker">Ubicación</div>{property.location.visibleName && <h2>{property.location.visibleName}</h2>}{property.location.address && <p class="copy">{property.location.address}</p>}
+        <a class="button" href={`https://www.google.com/maps/search/?api=1&query=${locationCoordinates.latitude},${locationCoordinates.longitude}`} target="_blank" rel="noopener">ABRIR EN GOOGLE MAPS ↗</a></div>
+      </div>
+      <div class="map"><iframe loading="lazy" title={`Mapa de ${property.name}`} src={`https://www.openstreetmap.org/export/embed.html?bbox=${mapBounds}&layer=mapnik&marker=${locationCoordinates.latitude}%2C${locationCoordinates.longitude}`}></iframe></div>
+    </section>}
+
+    {(property.location.context?.sectionTitle || property.location.context?.headline || property.location.context?.items?.length) && <section class="split presentation-context">
+      {sectionImages.location && <div class="split-media"><img src={sectionImages.location} alt={property.media?.alt?.location ?? ''} loading="lazy"/></div>}
+      <div class="split-copy">{property.location.context.sectionTitle && <div class="kicker">{property.location.context.sectionTitle}</div>}{property.location.context.headline && <h2>{property.location.context.headline}</h2>}<div class="distance-list">{property.location.context.items?.map(item=><div><strong>{item.label}</strong><span>{item.text}</span></div>)}</div></div>
+    </section>}
+    {showDistances && <section class:list={["distances", "distances-editorial", { "has-presentation-media": Boolean(distanceImage) }]}>{distanceImage && <div class="distances-media"><img src={distanceImage} alt={property.media?.alt?.distances ?? ""} loading="lazy" /></div>}<div class="distances-copy"><div class="kicker">Distancias</div>{property.presentation?.titles?.distances !== "" && <h2>{property.presentation?.titles?.distances ?? "Todo cerca."}</h2>}<div class="distance-list">{property.distances.items.map((item) => <div><strong>{item.distance}</strong><span>{item.destination}</span></div>)}</div></div></section>}
+
+    {property.price?.trim() && <section id="precio" class="property-price" aria-labelledby="price-label">
+      {sectionImages.price && <img class="price-media" src={sectionImages.price} alt={property.media?.alt?.price ?? ""} loading="lazy" />}
+      <div class="price-copy">
+        <p id="price-label" class="price-label">VALOR DE LA PROPIEDAD</p>
+        <span class="price-divider" aria-hidden="true"></span>
+        <h2 class="price-amount">{property.price}</h2>
+        <p class="price-caption">Precio de publicación</p>
+      </div>
+    </section>}
+    {!colleague && <section id="contacto" class:list={["contact", { "has-presentation-media": Boolean(sectionImages?.final) }]}>{sectionImages?.final && <img class="contact-media" src={sectionImages.final} alt={property.media?.alt?.final ?? ""} loading="lazy" />}<div class="kicker">Una propiedad excepcional</div>{property.contact.title !== "" && <h2>{property.contact.title !== undefined ? property.contact.title : <Fragment>¿Te interesa<br />{property.name}?</Fragment>}</h2>}{property.contact.description !== undefined && <p>{property.contact.description}</p>}<div class="contact-buttons">{whatsapp && <a class="button" href={`https://wa.me/${whatsapp}?text=${inquiry}`} target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>}{email && <a class="button outline" href={`mailto:${email}?subject=${encodeURIComponent(property.name)}`}>ENVIAR EMAIL</a>}</div></section>}
+    <footer>{!colleague && <div><strong>{settings.company}</strong></div>}<div>Presentación digital de la propiedad</div></footer>
+    {showGallery && <Fragment set:html={galleryDataMarkup(galleryImages.map(image=>({...image,alt:image.alt||property.name})),property.name)} />}
+    <style is:inline set:html={viewerStyles}></style>
+    <script>
+      import {mountGalleries} from '../lib/gallery-viewer.js';
+      mountGalleries(document);
+    </script>
+  </body>
+</html>

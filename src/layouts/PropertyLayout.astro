@@ -1,0 +1,9 @@
+---
+import {colleague,renderMedia} from '../lib/presentation-variant';
+import {renderEditorialProperty} from '../lib/editorial-render.js';
+import '../styles/master.css';
+import '../styles/property-price.css';
+const {settings}=Astro.props;
+const property=renderMedia(Astro.props.property);
+---
+<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={property.property.headline||property.name}/><title>{colleague?property.name:`${property.name} | Moreira Inmobiliaria`}</title></head><body data-gallery-root><Fragment set:html={renderEditorialProperty(property,settings,{colleague})}/><script>import {mountGalleries} from '../lib/gallery-viewer.js';mountGalleries(document);</script></body></html>

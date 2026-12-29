@@ -1,0 +1,93 @@
+slug: "chacra-damiro-2"
+name: "Alpina & Marina"
+price: "USD 320.000"
+presentation:
+  format: "compact"
+hero:
+  eyebrow: "CHACRAS DE DAMIRO · CHACRA 2"
+  subtitle: "Piriápolis · Ruta 37 · Uruguay"
+  description: "Dos unidades listas para disfrutar."
+  coverImage: "/media/chacra-damiro-2/damiro-2-marina.jpg"
+property:
+  sectionTitle: "ALPINA & MARINA"
+  headline: "Dos cabañas\npara elegir el ritmo."
+  paragraphs:
+    - "Dentro de Chacras de Damiro, Alpina y Marina conviven de forma completamente independiente, entre monte nativo y privacidad."
+    - "Dos cabañas de 56 m² abren una opción flexible para residencia inmediata o rentabilidad."
+summary:
+  -
+    label: "2"
+    value: "cabañas"
+    symbol: "⌂"
+    icon: "home"
+  -
+    label: "56 m²"
+    value: "cada una"
+    symbol: "□"
+    icon: "surface"
+  -
+    label: "3.000"
+    value: "m²"
+    symbol: "↗"
+    icon: "view"
+  -
+    label: "2 unidades"
+    value: "independientes"
+    symbol: "⌂"
+    icon: "home"
+features:
+  -
+    label: "Dos unidades de 56 m²"
+  -
+    label: "Living comedor con estufa a leña y parrillero"
+  -
+    label: "Cocinas integradas y baño"
+  -
+    label: "Dormitorio matrimonial y altillo"
+  -
+    label: "Aire acondicionado"
+  -
+    label: "Agua suministrada por Chacra La Bodega"
+gallery:
+  enabled: true
+  images:
+    -
+      source: "/media/chacra-damiro-2/damiro-2-marina.jpg"
+      alt: "Fachada de Marina"
+    -
+      source: "/media/chacra-damiro-2/damiro-2-alpina.jpg"
+      alt: "Fachada de Alpina"
+    -
+      source: "/media/chacra-damiro-2/damiro-2-marina-interior.jpg"
+      alt: "Interior de Marina"
+media:
+  sections:
+    property: "/media/chacra-damiro-2/damiro-2-alpina.jpg"
+    location: "/media/chacra-damiro-2/damiro-2-croquis.jpg"
+    final: "/media/chacra-damiro-2/damiro-2-alpina.jpg"
+  alt:
+    cover: "Exterior de la cabaña Marina"
+    property: "Exterior de la cabaña Alpina"
+    location: "Croquis aéreo de Chacra 2 dentro de Chacras de Damiro"
+    final: ""
+location:
+  context:
+    sectionTitle: "CONEXIÓN Y ENTORNO"
+    headline: "Privacidad compartida\ncon el paisaje."
+    items:
+      -
+        label: "Dos unidades"
+        text: "Completamente independientes"
+      -
+        label: "Monte nativo"
+        text: "Entorno de privacidad"
+      -
+        label: "Ruta 37"
+        text: "Acceso al conjunto"
+      -
+        label: "Piriápolis"
+        text: "A cinco minutos del centro"
+contact:
+  useDefault: true
+  title: "¿Te interesan Alpina y Marina?"
+  description: "Coordiná una visita y conocé sus dos unidades."
